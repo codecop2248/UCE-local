@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Orbit UCE DApp - Glassmorphism Design System */
+
+@layer base {
+  :root {
+    /* ORBT Dark Blue Glass Theme */
+    /* Base surface is deep navy; text is near-white */
+    --background: 220 60% 7%;
+    --foreground: 210 20% 96%;
+
+    /* Cards (translucent glass on dark) */
+    --card: 0 0% 100% / 0.06;
+    --card-foreground: 210 20% 96%;
+
+    /* Popover */
+    --popover: 0 0% 100% / 0.08;
+    --popover-foreground: 210 20% 96%;
+
+    /* Primary (electric blue) */
+    --primary: 216 92% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 216 92% 70%;
+
+    /* Secondary (cool gray on dark) */
+    --secondary: 220 14% 18%;
+    --secondary-foreground: 210 20% 96%;
+
+    /* Muted Elements */
+    --muted: 220 14% 20%;
+    --muted-foreground: 220 10% 70%;
+
+    /* Accent (violet glow) */
+    --accent: 263 83% 68%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 263 83% 76%;
+
+    /* Danger */
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 220 14% 30%;
+    --input: 220 14% 16%;
+    --ring: 216 92% 62%;
+
+    /* Glass Effects (subtle, on dark) */
+    --glass-bg: 0 0% 100% / 0.08;
+    --glass-border: 0 0% 100% / 0.14;
+    --glass-shadow: 220 60% 4% / 0.6;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(216 92% 62%), hsl(263 83% 68%));
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.10), hsl(0 0% 100% / 0.04));
+    --gradient-ocean: radial-gradient(1200px 700px at 50% -200px, hsl(216 64% 18%) 0%, hsl(220 63% 10%) 40%, hsl(220 60% 7%) 100%);
+
+    /* Shadows */
+    --shadow-glass: 0 8px 32px hsl(var(--glass-shadow)), 0 4px 12px hsl(220 40% 5% / 0.45);
+    --shadow-glow: 0 0 40px hsl(216 92% 62% / 0.35);
+    --shadow-accent: 0 0 32px hsl(263 83% 68% / 0.3);
+
+    /* Radius */
+    --radius: 1rem;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-ocean);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Glass morphism base */
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-accent);
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+
+  /* Focus states */
+  .focus-glass:focus {
+    outline: none;
+    box-shadow: var(--shadow-glass), 0 0 0 2px hsl(var(--ring) / 0.4);
+  }
+
+  /* Hover effects */
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glass), 0 12px 32px hsl(var(--glass-shadow));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+

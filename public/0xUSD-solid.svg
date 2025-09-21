@@ -1,0 +1,13 @@
+<!-- 0xUSD - Solid Badge -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="0xUSD logo (solid)">
+  <title>0xUSD</title>
+  <!-- Black coin -->
+  <circle cx="12" cy="12" r="12" fill="#000"/>
+  <!-- Inner ring (tone-on-tone separation) -->
+  <circle cx="12" cy="12" r="9.2" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.35"/>
+  <!-- White monogram -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <ellipse cx="9" cy="12" rx="2.4" ry="3.4"/>
+    <path d="M14.1 9.4L18 14.6M18 9.4l-3.9 5.2"/>
+  </g>
+</svg>
